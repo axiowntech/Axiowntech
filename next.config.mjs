@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  allowedDevOrigins: ['192.168.2.21', 'localhost'],
+  allowedDevOrigins: ['192.168.2.21', 'localhost' ],
   /* config options here */
   reactCompiler: true,
 };
