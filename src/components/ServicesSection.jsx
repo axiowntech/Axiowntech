@@ -96,7 +96,7 @@ const servicesData = [
     description:
       "Turn followers into loyal customers with creative social media campaigns that spark engagement and strengthen your brand presence.",
     price: "$1,800+",
-    features: ["Content Creation", "Community Management", "Social Strategy", "Paid Social", "Influencer Marketing", "Analytics"],
+    features: ["Content Creation", "Analytics", "Community Management", "Social Strategy", "Paid Social", "Influencer Marketing"],
     image: "/image7.png",
     color: "#06B6D4",
     href: "/ourservices#social-media",
@@ -161,24 +161,23 @@ export default function ServicesSection() {
     };
   }, [activeIndex, isAnimating]);
 
-  // Auto-scroll to active item on desktop
   useEffect(() => {
     if (listContainerRef.current && activeItemRef.current) {
       const container = listContainerRef.current;
       const activeItem = activeItemRef.current;
-      
+
       const containerRect = container.getBoundingClientRect();
       const activeRect = activeItem.getBoundingClientRect();
-      
-      const isInView = 
+
+      const isInView =
         activeRect.top >= containerRect.top &&
         activeRect.bottom <= containerRect.bottom;
-      
+
       if (!isInView) {
         const scrollOffset = activeItem.offsetTop - container.offsetTop - 80;
         container.scrollTo({
           top: scrollOffset,
-          behavior: 'smooth'
+          behavior: "smooth",
         });
       }
     }
@@ -255,8 +254,8 @@ export default function ServicesSection() {
   const currentService = servicesData[activeIndex];
 
   const renderIcon = (id, isLarge = false) => {
-    const sizeClass = isLarge ? "w-12 h-12 text-lg font-bold" : "w-6 h-6 text-sm font-bold";
-    const number = id.toString().padStart(2, '0');
+    const sizeClass = isLarge ? "w-10 h-10 text-lg font-bold" : "w-8 h-8 text-base font-bold";
+    const number = id.toString().padStart(2, "0");
 
     return (
       <span className={`${sizeClass} flex-shrink-0 font-overpass-bold`}>
@@ -271,13 +270,12 @@ export default function ServicesSection() {
         ref={sectionRef}
         className="
           w-full
-          min-h-screen
+          h-screen
           bg-[#222222]
-          py-8
-          sm:py-12
-          md:py-16
-          lg:py-20
-          xl:py-24
+          py-3
+          sm:py-4
+          md:py-5
+          lg:py-16
           px-3
           sm:px-4
           md:px-6
@@ -287,43 +285,40 @@ export default function ServicesSection() {
           relative
           overflow-hidden
           flex
-          items-center
+          flex-col
         "
       >
-        <div className="relative z-10 max-w-[1600px] mx-auto w-full">
+        <div className="relative z-10 max-w-[1600px] mx-auto w-full h-full flex flex-col min-h-0">
           {/* Heading */}
-          <div className="text-center mb-6 sm:mb-8 md:mb-10 lg:mb-12 xl:mb-16">
+          <div className="text-center pt-16 md:pt-0 mb-6 sm:mb-4 md:mb-10 flex-shrink-0">
             <h2
               className="
                 text-4xl
-                sm:text-5xl
-                md:text-6xl
+                sm:text-3xl
+                md:text-4xl
                 lg:text-6xl
-                xl:text-7xl
                 font-overpass-medium
-                tracking-wide
-                text-[#F5F5F5]
+                tracking-wider
+                text-[#F5F5F5]  
               "
             >
               Services
             </h2>
           </div>
 
-          <div className="flex flex-col lg:flex-row gap-4 sm:gap-5 md:gap-6 lg:gap-8 xl:gap-10">
+          <div className="flex flex-col lg:flex-row gap-2 sm:gap-4 md:gap-5 lg:gap-6 flex-1 min-h-0">
             {/* LEFT SIDE - Services List */}
-            <div className="lg:w-[32%] bg-[#f5f5f5] rounded-2xl">
+            <div className="lg:w-[32%] bg-[#f5f5f5] rounded-xl flex flex-col min-h-0 lg:h-full">
               {/* Desktop */}
-              <div className="hidden lg:block h-full">
-                <div 
+              <div className="hidden lg:flex lg:flex-col h-full min-h-0">
+                <div
                   ref={listContainerRef}
                   className="
-                    h-[65vh]
-                    lg:h-[60vh]
-                    xl:h-[65vh]
-                    2xl:h-[68vh]
-                    overflow-y-auto 
+                    flex-1
+                    min-h-0
+                    overflow-y-auto
                     pr-2
-                    pl-2
+                    pl-3
                     scrollbar-thin
                     scrollbar-track-transparent
                     scrollbar-thumb-[#222222]
@@ -341,21 +336,21 @@ export default function ServicesSection() {
                     duration-300
                   "
                   style={{
-                    scrollbarWidth: 'thin',
-                    scrollbarColor: 'transparent transparent',
+                    scrollbarWidth: "thin",
+                    scrollbarColor: "transparent transparent",
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.scrollbarColor = '#222222 transparent';
+                    e.currentTarget.style.scrollbarColor = "#222222 transparent";
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.scrollbarColor = 'transparent transparent';
+                    e.currentTarget.style.scrollbarColor = "transparent transparent";
                   }}
                 >
-                  <h1 className="text-[#222222] font-bold text-2xl xl:text-3xl pt-6 xl:pt-8 text-center mb-5 xl:mb-6 sticky top-0 bg-[#f5f5f5] z-10 pb-3 border-b border-gray-200">
+                  <h1 className="text-[#222222] font-bold text-xl lg:text-3xl pt-3 lg:pt-4 text-center mb-3 lg:mb-4 sticky top-0 bg-[#f5f5f5] z-10 pb-2 border-b border-gray-200">
                     Our Services
                   </h1>
-                  
-                  <div className="space-y-3 pb-4 xl:pb-6">
+
+                  <div className="space-y-1.5 pb-3">
                     {servicesData.map((service, index) => (
                       <button
                         key={service.id}
@@ -368,8 +363,8 @@ export default function ServicesSection() {
                         className={`
                           w-full
                           text-left
-                          p-4
-                          xl:p-5
+                          p-2.5
+                          lg:p-3
                           rounded-xl
                           border-2
                           transition-all
@@ -381,24 +376,25 @@ export default function ServicesSection() {
                           }
                         `}
                       >
-                        <div className="flex items-center gap-4 xl:gap-5">
-                          <div 
+                        <div className="flex items-center gap-3 lg:gap-4">
+                          <div
                             className={`
-                              w-10 h-10 xl:w-12 xl:h-12 rounded-lg flex items-center justify-center transition-all duration-300 flex-shrink-0
-                              ${activeIndex === index 
-                                ? "bg-[#222222] text-[#F5F5F5]" 
-                                : "bg-gray-100 text-gray-500"
+                              w-9 h-9 lg:w-10 lg:h-10 rounded-lg flex items-center justify-center transition-all duration-300 flex-shrink-0
+                              ${
+                                activeIndex === index
+                                  ? "bg-[#222222] text-[#F5F5F5]"
+                                  : "bg-gray-100 text-gray-500"
                               }
                             `}
                           >
-                            <span className="text-sm xl:text-base font-bold">
-                              {String(service.id).padStart(2, '0')}
+                            <span className="text-sm lg:text-base font-bold">
+                              {String(service.id).padStart(2, "0")}
                             </span>
                           </div>
 
                           <div className="flex-1 min-w-0">
                             <h3
-                              className={`text-base xl:text-lg font-medium tracking-wide truncate ${
+                              className={`text-sm lg:text-lg font-medium tracking-wide truncate ${
                                 activeIndex === index
                                   ? "text-[#222222]"
                                   : "text-[#222222]"
@@ -408,7 +404,7 @@ export default function ServicesSection() {
                             </h3>
 
                             <p
-                              className={`text-sm xl:text-base font-light mt-0.5 tracking-wide truncate ${
+                              className={`text-xs lg:text-lg font-light mt-0.5 tracking-wide truncate ${
                                 activeIndex === index
                                   ? "text-[#222222]"
                                   : "text-gray-500"
@@ -419,7 +415,7 @@ export default function ServicesSection() {
                           </div>
 
                           {activeIndex === index && (
-                            <div className="flex-shrink-0 w-1 h-10 xl:h-12 rounded-full bg-[#222222]" />
+                            <div className="flex-shrink-0 w-1 h-9 lg:h-10 rounded-full bg-[#222222]" />
                           )}
                         </div>
                       </button>
@@ -428,157 +424,166 @@ export default function ServicesSection() {
                 </div>
               </div>
 
-              {/* Mobile Dropdown */}
-              <div className="lg:hidden p-3 sm:p-4">
-                <button
-                  onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                  className="
-                    w-full
-                    bg-[#F5F5F5]
-                    border
-                    border-gray-200
-                    rounded-2xl
-                    p-3
-                    sm:p-4
-                    flex
-                    items-center
-                    justify-between
-                    transition-all
-                    duration-300
-                    shadow-sm
-                    hover:shadow-md
-                  "
-                >
-                  <div className="flex items-center gap-3 min-w-0 flex-1">
-                    <div className="w-10 h-10 rounded-lg bg-[#222222] flex items-center justify-center text-[#F5F5F5] flex-shrink-0">
-                      <span className="text-[15px] font-bold leading-none">
-                        {String(servicesData[activeIndex].id).padStart(2, '0')}
-                      </span>
-                    </div>
+            {/* Mobile Dropdown - Optimized */}
+{/* Mobile Dropdown - Optimized with overlay */}
+<div className="lg:hidden p-2 sm:p-4 relative">
+  <button
+    onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+    className="
+      w-full
+      bg-[#F5F5F5]
+      border
+      border-gray-200
+      rounded-2xl
+      p-3
+      sm:p-4
+      flex
+      items-center
+      justify-between
+      transition-all
+      duration-300
+      shadow-sm
+      hover:shadow-md
+      relative
+      z-10
+    "
+  >
+    <div className="flex items-center gap-3 sm:gap-3 min-w-0 flex-1 ">
+      <div className="w-12 h-12 sm:w-12 sm:h-12 rounded-lg bg-[#222222] flex items-center justify-center text-[#F5F5F5] flex-shrink-0">
+        <span className="text-2xl sm:text-[24px] font-bold leading-none">
+          {String(servicesData[activeIndex].id).padStart(2, "0")}
+        </span>
+      </div>
 
-                    <div className="text-left min-w-0 flex-1">
-                      <h3 className="text-sm sm:text-[17px] font-medium text-[#222222] truncate">
-                        {servicesData[activeIndex].title}
-                      </h3>
-                      <p className="text-xs sm:text-[14px] text-gray-900 mt-0.5 truncate">
-                        {servicesData[activeIndex].shortDescription}
-                      </p>
-                    </div>
-                  </div>
+      <div className="text-left min-w-0 flex-1">
+        <h3 className="text-lg sm:text-lg font-semibold text-[#222222] truncate">
+          {servicesData[activeIndex].title}
+        </h3>
+        <p className="text-base sm:text-base text-gray-600 mt-0.5 truncate">
+          {servicesData[activeIndex].shortDescription}
+        </p>
+      </div>
+    </div>
 
-                  <svg
-                    className={`w-5 h-5 text-gray-400 transition-transform duration-300 flex-shrink-0 ml-2 ${
-                      isDropdownOpen ? "rotate-180" : ""
-                    }`}
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M19 9l-7 7-7-7"
-                    />
-                  </svg>
-                </button>
+    <svg
+      className={`w-5 h-5 sm:w-5 sm:h-5 text-gray-400 transition-transform duration-300 flex-shrink-0 ml-1 sm:ml-2 ${
+        isDropdownOpen ? "rotate-180" : ""
+      }`}
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={2}
+        d="M19 9l-7 7-7-7"
+      />
+    </svg>
+  </button>
 
-                {isDropdownOpen && (
-                  <div
-                    className="
-                      mt-3
-                      bg-[#F5F5F5]
-                      border
-                      border-gray-200
-                      rounded-2xl
-                      overflow-hidden
-                      max-h-[300px]
-                      overflow-y-auto
-                      shadow-lg
-                    "
-                  >
-                    {servicesData.map((service) => {
-                      const originalIndex = servicesData.findIndex(
-                        item => item.id === service.id
-                      );
+  {isDropdownOpen && (
+    <div
+      className="
+        absolute
+        left-0
+        right-0
+        top-full
+        mt-1
+        bg-[#F5F5F5]
+        border-2
+        border-gray-900
 
-                      return (
-                        <button
-                          key={service.id}
-                          onClick={() => {
-                            goToSlide(originalIndex);
-                            setIsDropdownOpen(false);
-                          }}
-                          className={`
-                            w-full
-                            p-3
-                            sm:p-4
-                            flex
-                            items-center
-                            gap-3
-                            text-left
-                            transition-all
-                            border-b
-                            border-gray-100
-                            last:border-0
-                            ${
-                              activeIndex === originalIndex
-                                ? "bg-gray-200"
-                                : "hover:bg-gray-100"
-                            }
-                          `}
-                        >
-                          <div className="w-10 h-10 rounded-lg bg-gray-200 flex items-center justify-center text-gray-500 flex-shrink-0">
-                            <span className="text-sm font-bold leading-none">
-                              {String(service.id).padStart(2, '0')}
-                            </span>
-                          </div>
+        rounded-xl
+        overflow-hidden
+        max-h-[300px]
+        overflow-y-auto
+        shadow-2xl
+        z-20
+      "
+    >
+      {servicesData.map((service) => {
+        const originalIndex = servicesData.findIndex(
+          (item) => item.id === service.id
+        );
 
-                          <div className="flex-1 min-w-0">
-                            <h3 className={`text-sm font-medium truncate ${
-                              activeIndex === originalIndex
-                                ? "text-[#222222]"
-                                : "text-[#222222]"
-                            }`}>
-                              {service.title}
-                            </h3>
-                            <p className={`text-xs truncate ${
-                              activeIndex === originalIndex
-                                ? "text-gray-600"
-                                : "text-gray-400"
-                            }`}>
-                              {service.shortDescription}
-                            </p>
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
+        return (
+          <button
+            key={service.id}
+            onClick={() => {
+              goToSlide(originalIndex);
+              setIsDropdownOpen(false);
+            }}
+            className={`
+              w-full
+              p-3 sm:p-4
+              flex
+              items-center
+              gap-3 sm:gap-3
+              text-left
+              transition-all
+              border-b
+              border-gray-100
+              last:border-0
+              ${
+                activeIndex === originalIndex
+                  ? "bg-gray-200"
+                  : "hover:bg-gray-100"
+              }
+            `}
+          >
+            <div className="w-10 h-10 sm:w-10 sm:h-10 rounded-lg bg-gray-200 flex items-center justify-center text-gray-500 flex-shrink-0">
+              <span className="text-lg sm:text-lg font-bold leading-none">
+                {String(service.id).padStart(2, "0")}
+              </span>
+            </div>
+
+            <div className="flex-1 min-w-0">
+              <h3
+                className={`text-base sm:text-lg font-semibold truncate ${
+                  activeIndex === originalIndex
+                    ? "text-[#222222]"
+                    : "text-[#222222]"
+                }`}
+              >
+                {service.title}
+              </h3>
+              <p
+                className={`text-base sm:text-sm truncate ${
+                  activeIndex === originalIndex
+                    ? "text-gray-600"
+                    : "text-gray-400"
+                }`}
+              >
+                {service.shortDescription}
+              </p>
+            </div>
+          </button>
+        );
+      })}
+    </div>
+  )}
+</div>
             </div>
 
             {/* RIGHT SIDE - Card */}
-            <div className="lg:w-[68%] flex">
+            <div className="lg:w-[68%] flex min-h-0 lg:h-full">
               <div
                 ref={rightCardRef}
                 className="
                   bg-white
-                  rounded-3xl
+                  rounded-xl
                   shadow-2xl
                   overflow-hidden
                   w-full
                   flex
                   flex-col
-                  h-[65vh]
-                  lg:h-[60vh]
-                  xl:h-[65vh]
-                  2xl:h-[68vh]
+                  h-full
                 "
               >
-                <div className="grid grid-cols-1 md:grid-cols-2 h-full">
-                  {/* IMAGE */}
-                  <div className="relative h-[200px] sm:h-[250px] md:h-full">
+                <div className="grid grid-cols-1 p-3 md:grid-cols-2 h-full min-h-0">
+                  {/* IMAGE - Mobile optimized */}
+                  <div className="relative h-54 sm:h-56 md:h-auto min-h-0 md:min-h-0">
                     <img
                       src={currentService.image}
                       alt={currentService.title}
@@ -590,11 +595,12 @@ export default function ServicesSection() {
                     />
                   </div>
 
-                  {/* CONTENT */}
-                  <div className="p-5 sm:p-7 md:p-9 lg:p-11 xl:p-12 flex flex-col justify-between h-full overflow-y-auto">
-                    <div className="flex-1">
+                  {/* CONTENT - Mobile optimized */}
+                  <div className="p-3 sm:p-5 md:p-5 lg:p-6 flex flex-col h-full min-h-0 overflow-y-auto">
+                    {/* Top section - takes available space */}
+                    <div className="flex-1 flex flex-col min-h-0">
                       {/* Icon */}
-                      <div className="hidden text-[#222222] sm:block mb-4 xl:mb-5">
+                      <div className="hidden text-[#222222] sm:block mb-1 sm:mb-2 flex-shrink-0">
                         {renderIcon(currentService.id, true)}
                       </div>
 
@@ -602,117 +608,146 @@ export default function ServicesSection() {
                       <h3
                         className="
                           text-2xl
-                          sm:text-3xl
-                          md:text-3xl
-                          lg:text-4xl
-                          xl:text-4xl
+                          sm:text-2xl
+                          md:text-2xl
+                          lg:text-2xl
+                          xl:text-3xl
                           font-semibold
                           text-[#222222]
                           leading-tight
+                          flex-shrink-0
                         "
                       >
                         {currentService.title}
                       </h3>
 
-                      {/* Mobile Description */}
+                      {/* Description - Mobile shortened */}
                       <p
                         className="
-                          md:hidden
-                          mt-2
-                          text-sm
-                          sm:text-base
-                          leading-relaxed
+                          mt-1 sm:mt-2
+                          text-lg
+                          sm:text-sm
+                          lg:text-lg
                           text-[#222222]
+                          leading-relaxed
                           tracking-wide
                           line-clamp-4
-                          sm:line-clamp-3
+                          sm:line-clamp-4
+                          flex-shrink-0
                         "
                       >
                         {currentService.description}
                       </p>
 
-                      {/* Desktop Description */}
-                      <p
-                        className="
-                          hidden
-                          md:block
-                          text-base
-                          lg:text-lg
-                          xl:text-xl
-                          mt-3
-                          lg:mt-4
-                          xl:mt-5
-                          text-[#222222]
-                          leading-relaxed
-                          tracking-wide
-                          line-clamp-3
-                          xl:line-clamp-4
-                        "
-                      >
-                        {currentService.description}
-                      </p>
-
-                      {/* Features */}
-                      <div className="hidden md:flex flex-wrap gap-2 sm:gap-2.5 mt-4 lg:mt-5 xl:mt-6">
+                      {/* Features - Desktop */}
+                      <div className="hidden md:flex flex-wrap gap-2 mt-3 flex-shrink-0">
                         {currentService.features.slice(0, 3).map((feature, i) => (
                           <span
                             key={i}
                             className="
                               tracking-wide
                               px-3
-                              py-1.5
-                              lg:px-4
-                              lg:py-2
+                              py-1
+                              lg:px-3.5
+                              lg:py-1.5
                               border-2
                               border-[#222222]
                               rounded-full
+                              font-semibold
                               text-xs
                               lg:text-sm
-                              text-gray-800
+                              text-[#222222]
                               whitespace-nowrap
-                              font-medium
                             "
                           >
                             {feature}
                           </span>
                         ))}
                         {currentService.features.length > 3 && (
-                          <span className="tracking-wide px-3 py-1.5 lg:px-4 lg:py-2 text-xs lg:text-sm text-gray-800 font-medium">
+                          <span
+                            className="
+                              tracking-wide
+                              px-3
+                              py-1
+                              lg:px-3.5
+                              lg:py-1.5
+                              border-2
+                              border-[#222222]
+                              rounded-full
+                              font-semibold
+                              text-xs
+                              lg:text-sm
+                              text-[#222222]
+                              whitespace-nowrap
+                            "
+                          >
                             +{currentService.features.length - 3} more
                           </span>
                         )}
                       </div>
+
+                      {/* Features - Mobile optimized */}
+                      <div className="flex md:hidden flex-wrap gap-1 mt-5 sm:mt-2 flex-shrink-0">
+                        {currentService.features.slice(0, 2).map((feature, i) => (
+                          <span
+                            key={i}
+                            className="
+                              tracking-wide
+                              px-1.5 sm:px-2.5
+                              py-0.5 sm:py-0.5
+                              border-2
+                              border-[#222222]
+                              rounded-full
+                              font-semibold
+                              text-[14px] sm:text-[10px]
+                              text-[#222222]
+                              whitespace-nowrap
+                            "
+                          >
+                            {feature}
+                          </span>
+                        ))}
+                        {currentService.features.length > 2 && (
+                          <span
+                            className="
+                              tracking-wide
+                              px-1.5 sm:px-2.5
+                              py-0.5 sm:py-0.5
+                              border-2
+                              border-[#222222]
+                              rounded-full
+                              font-semibold
+                              text-[14px] sm:text-[10px]
+                              text-[#222222]
+                              whitespace-nowrap
+                            "
+                          >
+                            +{currentService.features.length - 2} more
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Spacer to push button to bottom */}
+                  
                     </div>
 
-                    {/* CTA - Fixed padding and spacing */}
-                    <div className="mt-4 sm:mt-5 pt-4 sm:pt-5 pb-1 sm:pb-2 border-t border-gray-100">
+                    {/* CTA - Free Consultation Button - Mobile optimized */}
+                    <div className="flex-shrink-0 pt-10 sm:pt-3 mt-1 sm:mt-2 border-t border-gray-100">
                       <button
                         onClick={() => openModal(currentService.title)}
                         className="
                           group
                           inline-flex
                           items-center
-                          gap-3
-                          px-6
-                          sm:px-7
-                          md:px-8
-                          lg:px-9
-                          xl:px-8
-                          py-3
-                          sm:py-3.5
-                          md:py-4
-                          lg:py-4.5
-                          xl:py-4
+                          justify-center
+                          gap-1.5 sm:gap-3
+                          px-5 sm:px-6
+                          py-3.5 sm:py-2.5
                           rounded-full
-                          text-sm
-                          sm:text-base
+                          text-[16px] sm:text-sm
                           md:text-base
-                          lg:text-lg
-                          xl:text-base
                           uppercase
-                          tracking-[0.1em]
-                          sm:tracking-[0.12em]
-                          md:tracking-[0.12em]
+                          tracking-[0.06em] sm:tracking-[0.1em]
                           text-[#F5F5F5]
                           bg-[#222222]
                           transition-all
@@ -722,19 +757,16 @@ export default function ServicesSection() {
                           cursor-pointer
                           w-full
                           sm:w-auto
-                          justify-center
-                          sm:justify-start
-                          font-medium
+                          font-normal
                           shadow-md
                           hover:shadow-lg
+                          min-w-[120px] sm:min-w-[180px]
                         "
                       >
                         <span>Free Consultation</span>
                         <svg
                           className="
-                            w-4 h-4
-                            sm:w-5 sm:h-5
-                            md:w-5 md:h-5
+                            w-3 h-3 sm:w-5 sm:h-5
                             transition-all
                             duration-300
                             group-hover:translate-x-1
@@ -745,8 +777,8 @@ export default function ServicesSection() {
                         >
                           <path
                             strokeLinecap="round"
-                            strokeLinejoin="round"  
-                            strokeWidth={2}
+                            strokeLinejoin="round"
+                            strokeWidth={2.5}
                             d="M13 7l5 5m0 0l-5 5m5-5H6"
                           />
                         </svg>
@@ -762,37 +794,35 @@ export default function ServicesSection() {
 
       {/* Custom scrollbar styles */}
       <style>{`
-        /* Firefox scrollbar */
         .scrollbar-thin {
           scrollbar-width: thin;
-          scrollbar-color: transparent transparent;
+          scrollbar-color: #1A1A1A transparent;
           transition: scrollbar-color 0.3s ease;
         }
-        
+
         .scrollbar-thin:hover {
-          scrollbar-color: #222222 transparent;
+          scrollbar-color: #1A1A1A transparent;
         }
-        
-        /* Webkit scrollbar - always visible but transparent */
+
         .scrollbar-thin::-webkit-scrollbar {
           width: 6px;
         }
-        
+
         .scrollbar-thin::-webkit-scrollbar-track {
           background: transparent;
           border-radius: 10px;
         }
-        
+
         .scrollbar-thin::-webkit-scrollbar-thumb {
           background: transparent;
           border-radius: 10px;
           transition: background 0.3s ease;
         }
-        
+
         .scrollbar-thin:hover::-webkit-scrollbar-thumb {
           background: #222222;
         }
-        
+
         .scrollbar-thin::-webkit-scrollbar-thumb:hover {
           background: #444444;
         }

@@ -31,8 +31,8 @@ export default function OurCore() {
       dotColor: "from-blue-400 to-purple-400",
       label: "Our Core",
       humanImage:
-        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400",
-      humanName: "John Anderson",
+        "",
+      humanName: "Yash Patel",
       humanRole: "CEO & Co-Founder",
     },
     {
@@ -92,7 +92,7 @@ export default function OurCore() {
         "Our leadership team brings together diverse expertise and a shared passion for innovation. With decades of combined experience in technology, design, and business strategy, they guide our vision and ensure we deliver excellence.",
       leaders: [
         {
-          name: "John Anderson",
+          name: "Yash Patel",
           role: "CEO & Co-Founder",
           bio: "20+ years in digital innovation",
           image:

@@ -208,7 +208,7 @@ const services = [
               }}
             >
               
-              <div className="max-w-7xl mx-auto w-full">
+              <div className="max-w-7xl pt-20 md:pt-11 mx-auto w-full">
           
 
               
@@ -221,7 +221,7 @@ const services = [
                       <img
                         src={service.image}
                         alt={service.title}
-                        className="w-full h-[260px] sm:h-[350px] md:h-[400px] lg:h-[450px] xl:h-[500px] object-cover transition-transform duration-700 group-hover:scale-105"
+                        className="w-full h-[360px] sm:h-[400px] md:h-[400px] lg:h-[450px] xl:h-[500px] object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
                       <div className="absolute bottom-4 sm:bottom-6 md:bottom-8 left-4 sm:left-6 md:left-8">

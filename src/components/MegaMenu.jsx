@@ -184,7 +184,7 @@ export default function MegaMenu({ menuOpen, setMenuOpen, menuData }) {
                       handleNavigation(pageData.page);
                     }
                   }}
-                  className={`menu-item text-left text-white text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-light tracking-tight transition-all duration-300 hover:opacity-100 relative group ${
+                  className={`menu-item text-left text-white text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-5xl font-light tracking-tight transition-all duration-300 hover:opacity-100 relative group ${
                     activeMenu === item ? "opacity-100" : "opacity-40"
                   }`}
                 >
@@ -236,7 +236,7 @@ export default function MegaMenu({ menuOpen, setMenuOpen, menuData }) {
                       <div
                         key={item.name}
                         onClick={() => handleNavigation(item.href)}
-                        className="text-white text-base sm:text-lg md:text-3xl font-light tracking-tight cursor-pointer hover:translate-x-3 transition-all duration-300 group flex items-center gap-3"
+                        className="text-white text-base sm:text-lg md:text-2xl font-light tracking-tight cursor-pointer hover:translate-x-3 transition-all duration-300 group flex items-center gap-3"
                         style={{
                           animationDelay: `${idx * 0.04}s`,
                           animation: "slideInRight 0.5s ease-out forwards",

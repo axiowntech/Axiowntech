@@ -77,7 +77,7 @@ export default function Navbar() {
               href="/"
               className="text-white text-[24px] md:text-[28px] font-semibold tracking-wide leading-none"
             >
-               Axiowntech
+              Axiowntech
             </a>
 
             {/* HAMBURGER */}
