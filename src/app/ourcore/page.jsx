@@ -23,17 +23,17 @@ export default function OurCore() {
         "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2000",
       description:
         "We are a forward-thinking digital agency dedicated to transforming ideas into exceptional digital experiences. With a passion for innovation and a commitment to excellence, we partner with businesses of all sizes.",
-      details: ["Founded 2020", "50+ Team Members", "100+ Projects", "Award-Winning"],
+      details: ["Founded 2022", "50+ Team Members", "100+ Projects", "Award-Winning"],
       bg: "bg-[#222222]",
       textColor: "text-[#F5F5F5]",
       accentColor: "text-blue-400",
       borderColor: "border-white/10",
       dotColor: "from-blue-400 to-purple-400",
       label: "Our Core",
-      humanImage:
-        "",
-      humanName: "Yash Patel",
-      humanRole: "CEO & Co-Founder",
+      // humanImage:
+      //   "",
+      // humanName: "Yash Patel",
+      // humanRole: "CEO & Co-Founder",
     },
     {
       id: "vision",
@@ -54,16 +54,16 @@ export default function OurCore() {
       borderColor: "border-gray-200",
       dotColor: "from-purple-400 to-pink-400",
       label: "Our Vision",
-      humanImage:
-        "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=400",
-      humanName: "Sarah Mitchell",
-      humanRole: "Creative Director",
+      // humanImage:
+      //   "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=400",
+      // humanName: "Sarah Mitchell",
+      // humanRole: "Creative Director",
     },
     {
       id: "mission",
       title: "Our Mission",
       image:
-        "/ourmission.jpeg",
+        "/ourmision.png",
       description:
         "Our mission is to deliver exceptional value through strategic digital solutions that drive measurable results. We combine creative excellence with technical expertise to build products that exceed expectations.",
       details: [
@@ -78,42 +78,42 @@ export default function OurCore() {
       borderColor: "border-white/10",
       dotColor: "from-emerald-400 to-teal-400",
       label: "Our Mission",
-      humanImage:
-        "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=400",
-      humanName: "David Chen",
-      humanRole: "Head of Technology",
+      // humanImage:
+      //   "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=400",
+      // humanName: "David Chen",
+      // humanRole: "Head of Technology",
     },
     {
       id: "leadership",
       title: "Leadership Team",
       image:
-        "/leadership.jpeg",
+        "/leadership.png",
       description:
         "Our leadership team brings together diverse expertise and a shared passion for innovation. With decades of combined experience in technology, design, and business strategy, they guide our vision and ensure we deliver excellence.",
       leaders: [
         {
           name: "Yash Patel",
           role: "CEO & Co-Founder",
-          bio: "20+ years in digital innovation",
+          bio: "10+ years in tech entrepreneurship",
           image:
             "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&h=200&fit=crop",
         },
         {
-          name: "Sarah Mitchell",
+          name: "Satya Patel",
           role: "Creative Director",
           bio: "Award-winning UX/UI designer",
           image:
             "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=200&h=200&fit=crop",
         },
         {
-          name: "David Chen",
+          name: "Hiral",
           role: "Head of Technology",
           bio: "Full-stack architect & AI expert",
           image:
             "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=200&h=200&fit=crop",
         },
         {
-          name: "Emily Rodriguez",
+          name: "krishna ",
           role: "Director of Strategy",
           bio: "Growth marketing specialist",
           image:
@@ -254,7 +254,7 @@ export default function OurCore() {
                             <span
                               className={`w-1.5 h-1.5 rounded-full bg-gradient-to-r ${section.dotColor} flex-shrink-0`}
                             ></span>
-                            <span>50+ Years Experience</span>
+                            <span>4+ Years Experience</span>
                           </div>
                           <div className="flex items-center gap-2 sm:gap-3 text-white font-overpass-regular text-[18px] sm:text-base md:text-base">
                             <span
@@ -287,7 +287,7 @@ export default function OurCore() {
                               ></div>
 
                               <div className="relative z-10">
-                                <div className="relative inline-block mb-2 sm:mb-3">
+                                {/* <div className="relative inline-block mb-2 sm:mb-3">
                                   <img
                                     src={leader.image}
                                     alt={leader.name}
@@ -297,7 +297,7 @@ export default function OurCore() {
                                         : "border-2 border-black/10"
                                     } group-hover:scale-110 transition-transform duration-300`}
                                   />
-                                </div>
+                                </div> */}
 
                                 <h4
                                   className={`font-overpass-medium text-[16px] sm:text-base ${section.textColor} group-hover:${section.accentColor} transition-colors duration-300`}
@@ -358,13 +358,13 @@ export default function OurCore() {
                   <div className="w-full lg:w-[30%] flex flex-col justify-center">
                     <div className="mb-3 sm:mb-4">
                       <div className="flex items-center gap-3 sm:gap-4">
-                        <div className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full overflow-hidden border-2 border-white/20 flex-shrink-0">
+                        {/* <div className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full overflow-hidden border-2 border-white/20 flex-shrink-0">
                           <img
                             src={section.humanImage}
                             alt={section.humanName}
                             className="w-full h-full object-cover"
                           />
-                        </div>
+                        </div> */}
                         <div>
                           <h4
                             className={`font-overpass-semibold text-base sm:text-base ${section.textColor}`}

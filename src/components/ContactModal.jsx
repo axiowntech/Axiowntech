@@ -72,21 +72,47 @@ export default function ContactModal({ isOpen, onClose, preselectedService = "" 
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    setTimeout(() => {
-      console.log("Form submitted:", formData);
-      setIsSubmitting(false);
+  setIsSubmitting(true);
+
+  try {
+    const res = await fetch("/api/contact", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(formData),
+    });
+
+    const data = await res.json();
+
+    if (data.success) {
       setIsSuccess(true);
+
       setTimeout(() => {
         setIsSuccess(false);
         onClose();
-        setFormData({ name: "", email: "", phone: "", state: "", service: "" });
+
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          state: "",
+          service: "",
+        });
       }, 2000);
-    }, 1500);
-  };
+    } else {
+      alert("Failed to send email.");
+    }
+  } catch (error) {
+    console.error(error);
+    alert("Something went wrong.");
+  }
+
+  setIsSubmitting(false);
+};
 
   if (!isOpen) return null;
 

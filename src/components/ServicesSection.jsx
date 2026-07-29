@@ -700,6 +700,8 @@ export default function ServicesSection() {
                               rounded-full
                               font-semibold
                               text-[14px] sm:text-[10px]
+
+                              
                               text-[#222222]
                               whitespace-nowrap
                             "

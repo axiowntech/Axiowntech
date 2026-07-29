@@ -50,7 +50,7 @@ export default function OurServices() {
 const services = [
   {
     id: "web-design",
-    title: "Web & App Development",
+    title: "Website & App Development",
     tagline: "Future-Ready Digital Experiences",
     description:
       "Transform your vision into high-performing websites and mobile apps that engage customers, strengthen brands, and accelerate business growth.",
