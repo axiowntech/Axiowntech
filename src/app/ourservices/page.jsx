@@ -55,7 +55,7 @@ const services = [
     description:
       "Transform your vision into high-performing websites and mobile apps that engage customers, strengthen brands, and accelerate business growth.",
     features: ["Responsive Design", "UX/UI Design", "Wireframing", "Prototyping", "Design Systems", "Visual Identity"],
-    image: "/image.png",
+    image: "/image.webp",
   },
   {
     id: "e-commercesolutions",
@@ -64,7 +64,7 @@ const services = [
     description:
       "Launch powerful online stores with secure payments, seamless shopping experiences, and scalable solutions built to maximize every conversion.",
     features: ["Shopify", "WooCommerce", "Custom E-Commerce", "Payment Integration", "Inventory Management", "Analytics"],
-    image: "/image1.png",
+    image: "/image1.webp",
   },
   {
     id: "ui-ux",
@@ -73,7 +73,7 @@ const services = [
     description:
       "Craft intuitive user experiences that simplify interactions, improve engagement, and turn every visitor into a loyal customer.",
     features: ["User Research", "Wireframing", "Prototyping", "Visual Design", "Usability Testing", "Design Systems"],
-    image: "/image2.png",
+    image: "/image2.webp",
   },
   {
     id: "seo",
@@ -82,7 +82,7 @@ const services = [
     description:
       "Boost your online visibility with proven SEO strategies that attract quality traffic, increase rankings, and deliver lasting growth.",
     features: ["Keyword Research", "On-Page SEO", "Off-Page SEO", "Technical SEO", "Content Strategy", "Analytics"],
-    image: "/image3.png",
+    image: "/image3.webp",
   },
   {
     id: "ai&automation-solutions",
@@ -91,7 +91,7 @@ const services = [
     description:
       "Automate repetitive tasks using intelligent AI solutions that improve productivity, reduce costs, and unlock greater business efficiency.",
     features: ["AI Chatbots", "Process Automation", "Machine Learning", "Natural Language Processing", "Predictive Analytics", "Intelligent Workflows"],
-    image: "/image4.png",
+    image: "/image4.webp",
   },
   {
     id: "crm&business-software",
@@ -100,7 +100,7 @@ const services = [
     description:
       "Optimize customer relationships with custom CRM software designed to improve workflows, increase productivity, and simplify daily operations.",
     features: ["Custom CRM", "Sales Tracking", "Customer Management", "Reporting & Analytics", "Integration", "Workflow Automation"],
-    image: "/image5.png",
+    image: "/image5.webp",
   },
   {
     id: "branding-design",
@@ -109,7 +109,7 @@ const services = [
     description:
       "Elevate your brand with impactful visuals and strategic design that inspire trust, increase recognition, and leave lasting impressions.",
     features: ["Logo Design", "Brand Strategy", "Brand Guidelines", "Visual Identity", "Packaging Design", "Brand Voice"],
-    image: "/image6.png",
+    image: "/image6.webp",
   },
   {
     id: "social-media-marketing",
@@ -118,7 +118,7 @@ const services = [
     description:
       "Grow your audience through engaging social campaigns that increase visibility, strengthen relationships, and drive measurable business results.",
     features: ["Content Creation", "Community Management", "Social Strategy", "Paid Social", "Influencer Marketing", "Analytics"],
-    image: "/image7.png",
+    image: "/image7.webp",
   },
   {
     id: "performance-marketing",
@@ -127,7 +127,7 @@ const services = [
     description:
       "Accelerate business growth with data-driven advertising campaigns that generate qualified leads, improve conversions, and maximize every marketing investment.",
     features: ["PPC Advertising", "Display Ads", "Retargeting", "Conversion Optimization", "A/B Testing", "Analytics"],
-    image: "/image8.png",
+    image: "/image8.webp",
   },
   {
     id: "content-creation",
@@ -136,7 +136,7 @@ const services = [
     description:
       "Inspire your audience with compelling content that builds trust, captures attention, and turns interest into lasting customer relationships.",
     features: ["Blog Writing", "Video Production", "Copywriting", "Content Strategy", "Email Marketing", "Lead Magnets"],
-    image: "/image9.png",
+    image: "/image9.webp",
   },
 ];
  useLenis();

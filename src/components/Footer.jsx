@@ -110,7 +110,7 @@ export default function Footer() {
 
           <div className="border-t border-white/10 pt-5">
             <p className="text-white/40 text-xs sm:text-sm font-light tracking-wide text-center">
-              © 2024 webuild. All rights reserved.
+              © 2022 webuild. All rights reserved.
             </p>
             <p className="text-white/40 text-xs sm:text-sm font-light tracking-wide text-center mt-1.5">
               Privacy Policy | Terms of Service
@@ -237,7 +237,7 @@ export default function Footer() {
 
           <div className="border-t border-white/10 pt-6 px-6 sm:px-12 md:px-20 lg:px-24 pb-6">
             <p className="text-white/40 text-xs sm:text-sm font-light tracking-wide text-center">
-              © 2024 webuild. All rights reserved. | Privacy Policy | Terms of Service
+              © 2022 webuild. All rights reserved. | Privacy Policy | Terms of Service
             </p>
           </div>
         </div>

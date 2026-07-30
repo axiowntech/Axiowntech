@@ -20,7 +20,7 @@ export default function OurCore() {
       id: "about-us",
       title: "About Us",
       image:
-        "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2000",
+        "/aboutus.webp",
       description:
         "We are a forward-thinking digital agency dedicated to transforming ideas into exceptional digital experiences. With a passion for innovation and a commitment to excellence, we partner with businesses of all sizes.",
       details: ["Founded 2022", "50+ Team Members", "100+ Projects", "Award-Winning"],
@@ -39,7 +39,7 @@ export default function OurCore() {
       id: "vision",
       title: "Our Vision",
       image:
-        "/ourvision.png",
+        "/ourvision.webp",
       description:
         "To be the catalyst that empowers businesses to achieve their full potential through innovative digital solutions. We envision a world where technology serves as a bridge between human creativity and business success.",
       details: [
@@ -63,7 +63,7 @@ export default function OurCore() {
       id: "mission",
       title: "Our Mission",
       image:
-        "/ourmision.png",
+        "/ourmision.webp",
       description:
         "Our mission is to deliver exceptional value through strategic digital solutions that drive measurable results. We combine creative excellence with technical expertise to build products that exceed expectations.",
       details: [
@@ -87,12 +87,12 @@ export default function OurCore() {
       id: "leadership",
       title: "Leadership Team",
       image:
-        "/leadership.png",
+        "/leadership.webp",
       description:
         "Our leadership team brings together diverse expertise and a shared passion for innovation. With decades of combined experience in technology, design, and business strategy, they guide our vision and ensure we deliver excellence.",
       leaders: [
         {
-          name: "Yash Patel",
+          name: "Hiral Parekh",
           role: "CEO & Co-Founder",
           bio: "10+ years in tech entrepreneurship",
           image:
@@ -108,14 +108,14 @@ export default function OurCore() {
         
           },
         {
-          name: "Hiral",
+          name: "Yash Patel",
           role: "Head of Technology",
           bio: "Full-stack architect & AI expert",
           image:
             "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=200&h=200&fit=crop",
         },
         {
-          name: "krishna ",
+          name: "krishna Shah ",
           role: "Director of Strategy",
           bio: "Growth marketing specialist",
           image:
