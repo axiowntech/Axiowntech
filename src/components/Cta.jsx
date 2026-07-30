@@ -29,7 +29,7 @@ export default function CTA() {
             Let's collaborate and bring your vision to life. Get in touch with our team today.
           </p>
           <a
-            href="mailto:hello@webuild.com"
+            href="mailto:info@axiowntech.com"
             className="group relative inline-flex items-center gap-2 px-6 sm:px-8 md:px-10 py-3 sm:py-4 overflow-hidden border border-[#222222]/20 rounded-full text-[14px] sm:text-sm uppercase tracking-[0.15em] text-[#222222] transition-all duration-300 hover:bg-[#222222] hover:text-[#F5F5F5] active:bg-[#222222] active:text-[#F5F5F5]"
           >
             <span className="relative h-4 sm:h-5 overflow-hidden flex items-center">
