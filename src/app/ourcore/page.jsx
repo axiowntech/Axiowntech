@@ -104,7 +104,9 @@ export default function OurCore() {
           bio: "Award-winning UX/UI designer",
           image:
             "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=200&h=200&fit=crop",
-        },
+        
+        
+          },
         {
           name: "Hiral",
           role: "Head of Technology",
