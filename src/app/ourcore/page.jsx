@@ -1,7 +1,7 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect } from "react";
-import { useLenis } from "../hooks/useLenis";
 export default function OurCore() {
   useEffect(() => {
     if (window.location.hash) {
@@ -134,7 +134,6 @@ export default function OurCore() {
       humanRole: "Director of Strategy",
     },
   ];
-   useLenis();
 
   return (
     <div className="min-h-screen bg-[#222222]">
@@ -234,8 +233,11 @@ export default function OurCore() {
                     }`}
                   >
                     <div className="overflow-hidden rounded-2xl sm:rounded-3xl shadow-2xl relative h-[350px] sm:h-[400px] md:h-[450px] lg:h-[480px]">
-                      <img
+                      <Image
                         src={section.image}
+                        width={1600}
+                        height={1000}
+                        sizes="(min-width: 1024px) 70vw, 100vw"
                         alt={section.title}
                         className="w-full h-full object-cover"
                       />
@@ -329,8 +331,11 @@ export default function OurCore() {
                 <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
                   <div className="w-full lg:w-[70%] relative">
                     <div className="overflow-hidden rounded-2xl sm:rounded-3xl shadow-2xl relative h-[350px] sm:h-[400px] md:h-[450px] lg:h-[480px]">
-                      <img
+                      <Image
                         src={section.image}
+                        width={1600}
+                        height={1000}
+                        sizes="(min-width: 1024px) 70vw, 100vw"
                         alt={section.title}
                         className="w-full h-full object-cover"
                       />

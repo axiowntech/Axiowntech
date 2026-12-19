@@ -1,5 +1,6 @@
 "use client";
 
+import SectionHeading from "@/components/SectionHeading";
 import React, { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -38,7 +39,7 @@ export default function Testimonials() {
       role: "CTO, Shankus",
       content:
         "Their strategic approach to digital marketing has made a noticeable impact on our business. From social media management and content creation to overall digital growth strategies, every campaign was executed professionally.",
-      avatar: "RV",
+      avatar: "HP",
       rating: 5,
     },
   ];
@@ -55,11 +56,11 @@ export default function Testimonials() {
     tl.fromTo(
       imageRef.current,
       {
-        clipPath: "inset(0 0 0 100%)",
+        scale: 1.05,
         opacity: 0,
       },
       {
-        clipPath: "inset(0 0 0 0%)",
+        scale: 1,
         opacity: 1,
         duration: 1.3,
         ease: "power3.out",
@@ -96,7 +97,8 @@ export default function Testimonials() {
       );
 
     return () => {
-      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+      tl.scrollTrigger?.kill();
+      tl.kill();
     };
   }, []);
 
@@ -169,20 +171,10 @@ export default function Testimonials() {
 
       <div className="relative z-10 max-w-6xl mx-auto w-full">
         {/* Heading */}
-        <div className="text-center mb-8 sm:mb-10 md:mb-14">
-          <h2
-            className="
-              text-4xl
-              sm:text-5xl
-              md:text-6xl
-              lg:text-6xl
-              font-overpass-medium
-              tracking-wide
-              text-[#222222]
-            "
-          >
+        <div className="text-center mb-[1rem]">
+          <SectionHeading className="text-[#222222]">
             Testimonials
-          </h2>
+          </SectionHeading>
         </div>
 
         {/* Content */}
@@ -192,17 +184,11 @@ export default function Testimonials() {
         >
           <p
             className="
-              max-w-5xl
+              max-w-[44.5rem]
               mx-auto
-              text-[#222222]
-              text-[17px]
-              sm:text-[15px]
-              md:text-[22px]
-              leading-[2]
-              sm:leading-[2.2]
-              tracking-wide
-              sm:tracking-[0.08em]
-              font-overpass-medium
+              text-balance
+              text-[#222222]/80
+              text-phi-base xl:text-phi-root
               px-2
             "
           >
@@ -215,9 +201,7 @@ export default function Testimonials() {
         <div
           ref={cardsRef}
           className="
-            mt-8
-            sm:mt-10
-            md:mt-5
+            mt-[2.618rem]
             relative
           "
         >
@@ -249,20 +233,20 @@ export default function Testimonials() {
                 </div>
 
                 {/* Content */}
-                <p className="font-overpass-regular tracking-wide  sm:text-lg text-[#222222] leading-relaxed flex-1 line-clamp-6 lg:line-clamp-none">
+                <p className="font-overpass-regular tracking-wide  text-phi-base text-[#222222] flex-1 line-clamp-6 lg:line-clamp-none">
                   "{testimonial.content}"
                 </p>
 
                 {/* Avatar & Name */}
                 <div className="flex items-center gap-3 mt-4 lg:mt-6 pt-4 border-t border-gray-100">
-                  <div className="w-12 h-12  sm:w-10 sm:h-10 rounded-full bg-[#222222] flex items-center justify-center text-white font-overpass-medium text-xs sm:text-sm flex-shrink-0">
+                  <div className="w-12 h-12  sm:w-10 sm:h-10 rounded-full bg-[#222222] flex items-center justify-center text-white font-overpass-medium text-phi-xs flex-shrink-0">
                     {testimonial.avatar}
                   </div>
                   <div className="min-w-0">
-                    <h4 className="font-overpass-semibold  tracking-wide text-base sm:text-base text-[#222222] truncate">
+                    <h4 className="font-overpass-semibold  tracking-wide text-phi-base text-[#222222] truncate">
                       {testimonial.name}
                     </h4>
-                    <p className="font-overpass-regular tracking-wide text-[12px] sm:text-base text-[#222222] truncate">
+                    <p className="font-overpass-regular tracking-wide text-phi-xs text-[#222222] truncate">
                       {testimonial.role}
                     </p>
                   </div>
@@ -287,20 +271,20 @@ export default function Testimonials() {
             >
        
               {/* Content */}
-              <p className="font-overpass-normal text-[18px] text-[#222222] leading-relaxed">
+              <p className="font-overpass-normal text-phi-base text-[#222222]">
                 "{testimonials[activeIndex].content}"
               </p>
 
               {/* Avatar & Name */}
               <div className="flex items-center gap-3 mt-4 pt-4 border-t border-gray-100">
-                <div className="w-12 h-12 rounded-full bg-[#222222] flex items-center justify-center text-white font-overpass-medium text-sm flex-shrink-0">
+                <div className="w-12 h-12 rounded-full bg-[#222222] flex items-center justify-center text-white font-overpass-medium text-phi-xs flex-shrink-0">
                   {testimonials[activeIndex].avatar}
                 </div>
                 <div>
-                  <h4 className="font-overpass-semibold text-sm text-[#222222]">
+                  <h4 className="font-overpass-semibold text-phi-base text-[#222222]">
                     {testimonials[activeIndex].name}
                   </h4>
-                  <p className="font-overpass-regular text-xs text-gray-400">
+                  <p className="font-overpass-regular text-phi-xs text-gray-400">
                     {testimonials[activeIndex].role}
                   </p>
                 </div>
@@ -348,7 +332,7 @@ export default function Testimonials() {
             </div>
 
             {/* Counter */}
-            <div className="text-center mt-3 text-xs text-gray-400 font-overpass-regular">
+            <div className="text-center mt-3 text-phi-xs text-gray-400 font-overpass-regular">
               {activeIndex + 1} of {testimonials.length}
             </div>
           </div>

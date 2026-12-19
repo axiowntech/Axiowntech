@@ -1,6 +1,8 @@
 "use client";
 
+import SectionHeading from "@/components/SectionHeading";
 import React, { useEffect, useRef } from "react";
+import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -24,11 +26,11 @@ export default function OurTeamSection() {
     tl.fromTo(
       imageRef.current,
       {
-        clipPath: "inset(0 0 0 100%)",
+        scale: 1.05,
         opacity: 0,
       },
       {
-        clipPath: "inset(0 0 0 0%)",
+        scale: 1,
         opacity: 1,
         duration: 1.3,
         ease: "power3.out",
@@ -47,8 +49,11 @@ export default function OurTeamSection() {
           ease: "power2.out",
         },
         "-=0.6"
-      )
-      .fromTo(
+      );
+
+    // Stats are currently commented out below, so only animate them if present
+    if (statsRef.current) {
+      tl.fromTo(
         statsRef.current.children,
         {
           y: 30,
@@ -63,9 +68,11 @@ export default function OurTeamSection() {
         },
         "-=0.3"
       );
+    }
 
     return () => {
-      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+      tl.scrollTrigger?.kill();
+      tl.kill();
     };
   }, []);
 
@@ -94,19 +101,10 @@ export default function OurTeamSection() {
 
       <div className="relative z-10 max-w-6xl mx-auto w-full">
         {/* Heading */}
-        <div className="text-center mb-10 md:mb-14">
-          <h2
-            className="
-              text-5xl
-              md:text-6xl
-              lg:text-6xl
-              font-overpass-medium
-              tracking-wide
-              text-[#222222]
-            "
-          >
+        <div className="text-center mb-[1.618rem] md:mb-[2.618rem]">
+          <SectionHeading className="text-[#222222]">
             Our Team
-          </h2>
+          </SectionHeading>
         </div>
 
         {/* Image */}
@@ -116,11 +114,14 @@ export default function OurTeamSection() {
             overflow-hidden
             rounded-[30px]
             shadow-2xl
-            mb-10
+            mb-[1.618rem] md:mb-[2.618rem]
           "
         >
-          <img
+          <Image
             src="/ourteam.webp"
+            width={1600}
+            height={900}
+            sizes="100vw"
             alt="Our Team"
             className="
               w-full
@@ -140,14 +141,11 @@ export default function OurTeamSection() {
         >
           <p
             className="
-              max-w-6xl
+              max-w-[62rem]
               mx-auto
-              text-[#222222]
-              text-[15px]
-              md:text-[20px]
-              leading-[2.2]
-              tracking-[0.08em]
-              font-overpass-medium
+              text-balance
+              text-[#222222]/80
+              text-phi-base xl:text-phi-root
             "
           >
             Behind every successful project is a team driven by creativity,
@@ -158,7 +156,7 @@ export default function OurTeamSection() {
           </p>
         </div>
 
-        {/* Stats - FIXED: Number on top, text below on mobile */}
+        {/* Stats - hidden for now; remove this comment wrapper to show them again
         <div
           ref={statsRef}
           className="
@@ -172,12 +170,10 @@ export default function OurTeamSection() {
             md:gap-11
           "
         >
-          {/* Stat 1 */}
           <div className="flex flex-col items-center min-w-[80px] md:flex-row md:items-center md:gap-4">
             <h3
               className="
-                text-3xl
-                md:text-5xl
+                text-phi-1 md:text-phi-2
                 font-overpass-semibold
                 text-[#222222]
                 whitespace-nowrap
@@ -191,9 +187,7 @@ export default function OurTeamSection() {
                 text-[#222222]
                 uppercase
                 tracking-[0.15em]
-                text-[12px]
-                md:text-base
-                leading-relaxed
+                text-phi-xs md:text-phi-base
                 text-center
                 md:text-left
                 max-w-[80px]
@@ -208,12 +202,10 @@ export default function OurTeamSection() {
 
           <div className="hidden md:block h-8 md:h-10 w-px bg-[#f5f5f5] flex-shrink-0" />
 
-          {/* Stat 2 */}
           <div className="flex flex-col items-center min-w-[80px] md:flex-row md:items-center md:gap-4">
             <h3
               className="
-                text-3xl
-                md:text-5xl
+                text-phi-1 md:text-phi-2
                 font-overpass-semibold
                 text-[#222222]
                 whitespace-nowrap
@@ -227,9 +219,7 @@ export default function OurTeamSection() {
                 text-[#222222]
                 uppercase
                 tracking-[0.15em]
-                text-[12px]
-                md:text-sm
-                leading-relaxed
+                text-phi-xs md:text-phi-base
                 text-center
                 md:text-left
                 max-w-[80px]
@@ -244,12 +234,10 @@ export default function OurTeamSection() {
 
           <div className="hidden md:block h-8 md:h-10 w-px bg-[#f5f5f5] flex-shrink-0" />
 
-          {/* Stat 3 */}
           <div className="flex flex-col items-center min-w-[80px] md:flex-row md:items-center md:gap-4">
             <h3
               className="
-                text-3xl
-                md:text-5xl
+                text-phi-1 md:text-phi-2
                 font-overpass-semibold
                 text-[#222222]
                 whitespace-nowrap
@@ -263,9 +251,7 @@ export default function OurTeamSection() {
                 text-[#222222]
                 uppercase
                 tracking-[0.15em]
-                text-[12px]
-                md:text-sm
-                leading-relaxed
+                text-phi-xs md:text-phi-base
                 text-center
                 md:text-left
                 max-w-[80px]
@@ -278,6 +264,7 @@ export default function OurTeamSection() {
             </p>
           </div>
         </div>
+        */}
       </div>
 
       

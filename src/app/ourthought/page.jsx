@@ -1,8 +1,8 @@
 "use client";
 
 import CTA from "@/components/Cta";
+import Image from "next/image";
 import { useEffect } from "react";
-import { useLenis } from "../hooks/useLenis";
 export default function OurThought() {
   useEffect(() => {
     if (window.location.hash) {
@@ -38,7 +38,6 @@ const sections = [
         content:
           "Explore how artificial intelligence is transforming web development through smarter automation, faster workflows, and personalized digital experiences that improve productivity and business growth.",
         tags: ["AI", "Technology", "Future"],
-        date: "March 10, 2024",
         readTime: "10 min read",
       },
     ],
@@ -63,7 +62,6 @@ const sections = [
         content:
           "Learn proven strategies for digital transformation, modern technology adoption, and sustainable business growth through a structured, results-focused implementation approach.",
         tags: ["Guide", "Strategy", "Business"],
-        date: "March 5, 2024",
         readTime: "15 min read",
       },
     ],
@@ -88,14 +86,12 @@ const sections = [
         content:
           "Stay informed about major technology initiatives driving sustainability, renewable innovation, and responsible business practices across the global digital industry.",
         tags: ["News", "Sustainability", "Tech"],
-        date: "March 12, 2024",
         readTime: "3 min read",
       },
     ],
   },
 ];
 
-useLenis()
 
 
   return (
@@ -118,7 +114,7 @@ useLenis()
          <div className="relative z-10 max-w-5xl mx-auto text-center px-4 sm:px-6">
             <h1 className="text-3xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-overpass-medium text-[#F5F5F5] tracking-tight leading-tight">
              Explore{' '}
-           <div className="inline-flex items-center px-4 py-1 mt-2 rounded-full bg-[#F5F5F5] border border-white/10 shadow-lg">
+           <div className="inline-flex items-center px-4 pt-1 pb-2 md:px-6 md:pb-4 mt-2 rounded-full bg-[#F5F5F5] border border-white/10 shadow-lg">
     <span className="text-[34px] sm:text-sm md:text-7xl  font-overpass-medium text-[#222222]">
       Our Thoughts
     </span>
@@ -224,8 +220,11 @@ useLenis()
                   {/* Image */}
                   <div className="md:w-1/2 w-full">
                     <div className={`overflow-hidden rounded-2xl shadow-2xl border ${section.borderColor}`}>
-                      <img
+                      <Image
                         src={section.image}
+                        width={1200}
+                        height={800}
+                        sizes="(min-width: 768px) 50vw, 100vw"
                         alt={post.title}
                         className="w-full h-[200px] sm:h-[250px] md:h-[280px] lg:h-[360px] object-cover transition-transform duration-700 hover:scale-105"
                       />
@@ -245,14 +244,7 @@ useLenis()
                     <p className={`leading-relaxed text-[17px] sm:text-base ${section.textColor}/70 font-overpass-regular md:text-2xl`}>
                       {post.content}
                     </p>
-                
-                    {/* Footer */}
-                    <div className={`flex items-center gap-4 mt-4 pt-4 `}>
-                      <span className={`text-[16px] md:text-2xl font-overpass-medium ${section.textColor}/40`}>
-                        {post.date}
-                      </span>
-                    
-                    </div>
+
                   </div>
                 </div>
               ))}

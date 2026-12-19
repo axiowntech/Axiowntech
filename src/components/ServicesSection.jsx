@@ -1,6 +1,8 @@
 "use client";
 
+import SectionHeading from "@/components/SectionHeading";
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { gsap } from "gsap";
 import ContactModal from "@/components/ContactModal";
 
@@ -290,20 +292,10 @@ export default function ServicesSection() {
       >
         <div className="relative z-10 max-w-[1600px] mx-auto w-full h-full flex flex-col min-h-0">
           {/* Heading */}
-          <div className="text-center pt-16 md:pt-0 mb-6 sm:mb-4 md:mb-10 flex-shrink-0">
-            <h2
-              className="
-                text-4xl
-                sm:text-3xl
-                md:text-4xl
-                lg:text-6xl
-                font-overpass-medium
-                tracking-wider
-                text-[#F5F5F5]  
-              "
-            >
-              Services
-            </h2>
+          <div className="text-center pt-16 md:pt-0 mb-[1.618rem] md:mb-[2.618rem] flex-shrink-0">
+            <SectionHeading className="text-[#F5F5F5]">
+            Services
+          </SectionHeading>
           </div>
 
           <div className="flex flex-col lg:flex-row gap-2 sm:gap-4 md:gap-5 lg:gap-6 flex-1 min-h-0">
@@ -346,7 +338,7 @@ export default function ServicesSection() {
                     e.currentTarget.style.scrollbarColor = "transparent transparent";
                   }}
                 >
-                  <h1 className="text-[#222222] font-bold text-xl lg:text-3xl pt-3 lg:pt-4 text-center mb-3 lg:mb-4 sticky top-0 bg-[#f5f5f5] z-10 pb-2 border-b border-gray-200">
+                  <h1 className="text-[#222222] font-bold text-phi-1 pt-3 lg:pt-4 text-center mb-3 lg:mb-4 sticky top-0 bg-[#f5f5f5] z-10 pb-2 border-b border-gray-200">
                     Our Services
                   </h1>
 
@@ -387,14 +379,14 @@ export default function ServicesSection() {
                               }
                             `}
                           >
-                            <span className="text-sm lg:text-base font-bold">
+                            <span className="text-phi-base font-bold">
                               {String(service.id).padStart(2, "0")}
                             </span>
                           </div>
 
                           <div className="flex-1 min-w-0">
                             <h3
-                              className={`text-sm lg:text-lg font-medium tracking-wide truncate ${
+                              className={`text-phi-root font-medium tracking-wide truncate ${
                                 activeIndex === index
                                   ? "text-[#222222]"
                                   : "text-[#222222]"
@@ -404,7 +396,7 @@ export default function ServicesSection() {
                             </h3>
 
                             <p
-                              className={`text-xs lg:text-lg font-light mt-0.5 tracking-wide truncate ${
+                              className={`text-phi-base font-light mt-0.5 tracking-wide truncate ${
                                 activeIndex === index
                                   ? "text-[#222222]"
                                   : "text-gray-500"
@@ -450,16 +442,16 @@ export default function ServicesSection() {
   >
     <div className="flex items-center gap-3 sm:gap-3 min-w-0 flex-1 ">
       <div className="w-12 h-12 sm:w-12 sm:h-12 rounded-lg bg-[#222222] flex items-center justify-center text-[#F5F5F5] flex-shrink-0">
-        <span className="text-2xl sm:text-[24px] font-bold leading-none">
+        <span className="text-phi-1 leading-none font-bold">
           {String(servicesData[activeIndex].id).padStart(2, "0")}
         </span>
       </div>
 
       <div className="text-left min-w-0 flex-1">
-        <h3 className="text-lg sm:text-lg font-semibold text-[#222222] truncate">
+        <h3 className="text-phi-root font-semibold text-[#222222] truncate">
           {servicesData[activeIndex].title}
         </h3>
-        <p className="text-base sm:text-base text-gray-600 mt-0.5 truncate">
+        <p className="text-phi-base text-gray-600 mt-0.5 truncate">
           {servicesData[activeIndex].shortDescription}
         </p>
       </div>
@@ -533,14 +525,14 @@ export default function ServicesSection() {
             `}
           >
             <div className="w-10 h-10 sm:w-10 sm:h-10 rounded-lg bg-gray-200 flex items-center justify-center text-gray-500 flex-shrink-0">
-              <span className="text-lg sm:text-lg font-bold leading-none">
+              <span className="text-phi-root leading-none font-bold">
                 {String(service.id).padStart(2, "0")}
               </span>
             </div>
 
             <div className="flex-1 min-w-0">
               <h3
-                className={`text-base sm:text-lg font-semibold truncate ${
+                className={`text-phi-root font-semibold truncate ${
                   activeIndex === originalIndex
                     ? "text-[#222222]"
                     : "text-[#222222]"
@@ -549,7 +541,7 @@ export default function ServicesSection() {
                 {service.title}
               </h3>
               <p
-                className={`text-base sm:text-sm truncate ${
+                className={`text-phi-base truncate ${
                   activeIndex === originalIndex
                     ? "text-gray-600"
                     : "text-gray-400"
@@ -584,8 +576,11 @@ export default function ServicesSection() {
                 <div className="grid grid-cols-1 p-3 md:grid-cols-2 h-full min-h-0">
                   {/* IMAGE - Mobile optimized */}
                   <div className="relative h-54 sm:h-56 md:h-auto min-h-0 md:min-h-0">
-                    <img
+                    <Image
                       src={currentService.image}
+                      width={1000}
+                      height={800}
+                      sizes="(min-width: 768px) 50vw, 100vw"
                       alt={currentService.title}
                       className="
                         w-full
@@ -607,14 +602,9 @@ export default function ServicesSection() {
                       {/* Title */}
                       <h3
                         className="
-                          text-2xl
-                          sm:text-2xl
-                          md:text-2xl
-                          lg:text-2xl
-                          xl:text-3xl
+                          text-phi-1
                           font-semibold
                           text-[#222222]
-                          leading-tight
                           flex-shrink-0
                         "
                       >
@@ -625,11 +615,8 @@ export default function ServicesSection() {
                       <p
                         className="
                           mt-1 sm:mt-2
-                          text-lg
-                          sm:text-sm
-                          lg:text-lg
+                          text-phi-base
                           text-[#222222]
-                          leading-relaxed
                           tracking-wide
                           line-clamp-4
                           sm:line-clamp-4
@@ -654,8 +641,7 @@ export default function ServicesSection() {
                               border-[#222222]
                               rounded-full
                               font-semibold
-                              text-xs
-                              lg:text-sm
+                              text-phi-xs
                               text-[#222222]
                               whitespace-nowrap
                             "
@@ -675,8 +661,7 @@ export default function ServicesSection() {
                               border-[#222222]
                               rounded-full
                               font-semibold
-                              text-xs
-                              lg:text-sm
+                              text-phi-xs
                               text-[#222222]
                               whitespace-nowrap
                             "
@@ -699,7 +684,7 @@ export default function ServicesSection() {
                               border-[#222222]
                               rounded-full
                               font-semibold
-                              text-[14px] sm:text-[10px]
+                              text-phi-xs
 
                               
                               text-[#222222]
@@ -719,7 +704,7 @@ export default function ServicesSection() {
                               border-[#222222]
                               rounded-full
                               font-semibold
-                              text-[14px] sm:text-[10px]
+                              text-phi-xs
                               text-[#222222]
                               whitespace-nowrap
                             "
@@ -746,8 +731,7 @@ export default function ServicesSection() {
                           px-5 sm:px-6
                           py-3.5 sm:py-2.5
                           rounded-full
-                          text-[16px] sm:text-sm
-                          md:text-base
+                          text-phi-base
                           uppercase
                           tracking-[0.06em] sm:tracking-[0.1em]
                           text-[#F5F5F5]

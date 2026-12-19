@@ -1,12 +1,8 @@
-/* Import Overpass Font */
-@import url('https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,100..900;1,100..900&display=swap');
-
 @import "tailwindcss";
 
 :root {
   --background: #ffffff;
   --foreground: #171717;
-  --font-overpass: 'Overpass', sans-serif;
 }
 
 @theme inline {
@@ -14,6 +10,36 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+}
+
+/* Golden ratio type scale (1.618). xs, base and root are half steps (x1.272);
+   from phi-1 up, each size is 1.618x the one before. */
+@theme {
+  --text-phi-xs: 0.786rem;
+  --text-phi-xs--line-height: 1.618;
+  --text-phi-base: 1rem;
+  --text-phi-base--line-height: 1.618;
+  --text-phi-root: 1.272rem;
+  --text-phi-root--line-height: 1.618;
+  --text-phi-1: 1.618rem;
+  --text-phi-1--line-height: 1.272;
+  --text-phi-2: 2.618rem;
+  --text-phi-2--line-height: 1.272;
+  --text-phi-3: 4.236rem;
+  --text-phi-3--line-height: 1.1;
+
+  /* Hero headline: the 4.236rem step, shrinking with the screen. Two lines on
+     phones, one from md up. The button row is 30.25rem wide, about
+     the full headline width divided by 1.618. */
+  --text-hero: min(10vw, 4.236rem);
+  --text-hero--line-height: 1.272;
+  --text-hero-wide: min(7.4vw, 4.236rem);
+  --text-hero-wide--line-height: 1.272;
+  /* From xl up, both headline lines grow by a half step (x1.272) */
+  --text-hero-xl: 5.388rem;
+  --text-hero-xl--line-height: 1.272;
+  --text-hero-intro-xl: 3.33rem;
+  --text-hero-intro-xl--line-height: 1.272;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -26,57 +52,62 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-overpass);
+  font-family: var(--font-manrope), sans-serif;
 }
 
-/* Apply Overpass to all elements */
+/* Manrope everywhere (loaded in layout.js) */
 * {
-  font-family: 'Overpass', sans-serif;
+  font-family: var(--font-manrope), sans-serif;
 }
 
-/* Font weight classes */
+/* Logo wordmark (Manrope is loaded in layout.js) */
+.font-logo {
+  font-family: var(--font-manrope), sans-serif;
+}
+
+/* Font weight classes. The names are historic: they now set Manrope */
 .font-overpass-thin {
-  font-family: 'Overpass', sans-serif;
+  font-family: var(--font-manrope), sans-serif;
   font-weight: 100;
 }
 
 .font-overpass-extralight {
-  font-family: 'Overpass', sans-serif;
+  font-family: var(--font-manrope), sans-serif;
   font-weight: 200;
 }
 
 .font-overpass-light {
-  font-family: 'Overpass', sans-serif;
+  font-family: var(--font-manrope), sans-serif;
   font-weight: 300;
 }
 
 .font-overpass-regular {
-  font-family: 'Overpass', sans-serif;
+  font-family: var(--font-manrope), sans-serif;
   font-weight: 400;
 }
 
 .font-overpass-medium {
-  font-family: 'Overpass', sans-serif;
+  font-family: var(--font-manrope), sans-serif;
   font-weight: 500;
 }
 
 .font-overpass-semibold {
-  font-family: 'Overpass', sans-serif;
+  font-family: var(--font-manrope), sans-serif;
   font-weight: 600;
 }
 
 .font-overpass-bold {
-  font-family: 'Overpass', sans-serif;
+  font-family: var(--font-manrope), sans-serif;
   font-weight: 700;
 }
 
 .font-overpass-extrabold {
-  font-family: 'Overpass', sans-serif;
+  font-family: var(--font-manrope), sans-serif;
   font-weight: 800;
 }
 
 .font-overpass-black {
-  font-family: 'Overpass', sans-serif;
+  font-family: var(--font-manrope), sans-serif;
   font-weight: 900;
 }
 

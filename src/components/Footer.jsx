@@ -1,5 +1,6 @@
 "use client";
 
+import { FaXTwitter } from "react-icons/fa6";
 import React, { useState } from 'react';
 import ContactModal from '@/components/ContactModal';
 import { FaInstagram } from "react-icons/fa";
@@ -18,19 +19,19 @@ export default function Footer() {
         {/* Mobile Layout */}
         <div className="block md:hidden px-6 sm:px-8 py-8">
           <div className="text-center mb-6">
-            <div className="text-white text-4xl sm:text-5xl font-light">
-              we<span className="font-medium">build</span>
+            <div className="text-[#F5F5F5] font-logo font-semibold text-phi-1 tracking-[-0.02em] leading-none">
+              Axiowntech
             </div>
           </div>
 
           <div className="flex flex-col gap-3 mb-6">
-            <a href="#" className="text-white/60 hover:text-white text-base font-light uppercase tracking-[0.15em] transition duration-300 text-center py-2">
-              our work
+            <a href="/ourcore" className="text-white/60 hover:text-white text-base font-light uppercase tracking-[0.15em] transition duration-300 text-center py-2">
+              our core
             </a>
-            <a href="#" className="text-white/60 hover:text-white text-base font-light uppercase tracking-[0.15em] transition duration-300 text-center py-2">
+            <a href="/ourthought" className="text-white/60 hover:text-white text-base font-light uppercase tracking-[0.15em] transition duration-300 text-center py-2">
               our thought 
             </a>
-            <a href="#" className="text-white/60 hover:text-white text-base font-light uppercase tracking-[0.15em] transition duration-300 text-center py-2">
+            <a href="/ourservices" className="text-white/60 hover:text-white text-base font-light uppercase tracking-[0.15em] transition duration-300 text-center py-2">
               our services
             </a>
           </div>
@@ -91,15 +92,13 @@ export default function Footer() {
                   </svg>
                 </a>
 
-                {/* Twitter/X - Complete Path */}
-                <a href="#" className="text-white/60 hover:text-white transition-all duration-300 hover:scale-110 transform" aria-label="Twitter">
-                  <svg className="w-6 h-6 sm:w-7 sm:h-7" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 0021.193-11.76c0-.21-.005-.426-.015-.636A9.936 9.936 0 0024 4.59z"/>
-                  </svg>
+                {/* X */}
+                <a href="#" className="text-white/60 hover:text-white transition-all duration-300 hover:scale-110 transform" aria-label="X">
+                  <FaXTwitter className="w-6 h-6 sm:w-7 sm:h-7" />
                 </a>
 
                 {/* Facebook - Complete Path */}
-                <a href="#" className="text-white/60 hover:text-white transition-all duration-300 hover:scale-110 transform" aria-label="Facebook">
+                <a href="https://www.facebook.com/profile.php?id=61597514404290" target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-white transition-all duration-300 hover:scale-110 transform" aria-label="Facebook">
                   <svg className="w-6 h-6 sm:w-7 sm:h-7" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
                   </svg>
@@ -110,10 +109,10 @@ export default function Footer() {
 
           <div className="border-t border-white/10 pt-5">
             <p className="text-white/40 text-xs sm:text-sm font-light tracking-wide text-center">
-              © 2022 webuild. All rights reserved.
+              © 2026 <span className="font-logo">Axiowntech</span>. All rights reserved.
             </p>
             <p className="text-white/40 text-xs sm:text-sm font-light tracking-wide text-center mt-1.5">
-              Privacy Policy | Terms of Service
+              <a href="/privacy-policy" className="hover:text-white transition-colors duration-300">Privacy Policy</a>
             </p>
           </div>
         </div>
@@ -121,8 +120,8 @@ export default function Footer() {
         {/* Desktop Layout */}
         <div className="hidden md:block">
           <div className="flex flex-row justify-between items-center gap-8 pt-10 px-6 sm:px-12 md:px-20 lg:px-24">
-            <div className="text-white text-3xl sm:text-4xl md:text-5xl font-light whitespace-nowrap">
-              we<span className="font-medium">build</span>
+            <div className="text-[#F5F5F5] font-logo font-semibold text-phi-1 tracking-[-0.02em] leading-none">
+              Axiowntech
             </div>
             
             <div className="flex flex-wrap gap-6 sm:gap-8 md:gap-10">
@@ -216,14 +215,12 @@ export default function Footer() {
             <a
               href="#"
               className="text-white/60 hover:text-white transition-all duration-300 hover:scale-110 transform"
-              aria-label="Twitter"
+              aria-label="X"
             >
-              <svg className="w-6 h-6 sm:w-7 sm:h-7" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 0021.193-11.76c0-.21-.005-.426-.015-.636A9.936 9.936 0 0024 4.59z"/>
-              </svg>
+              <FaXTwitter className="w-6 h-6 sm:w-7 sm:h-7" />
             </a>
             <a 
-              href="#"
+              href="https://www.facebook.com/profile.php?id=61597514404290" target="_blank" rel="noopener noreferrer"
               className="text-white/60 hover:text-white transition-all duration-300 hover:scale-110 transform"
               aria-label="Facebook"
             >
@@ -237,7 +234,7 @@ export default function Footer() {
 
           <div className="border-t border-white/10 pt-6 px-6 sm:px-12 md:px-20 lg:px-24 pb-6">
             <p className="text-white/40 text-xs sm:text-sm font-light tracking-wide text-center">
-              © 2022 webuild. All rights reserved. | Privacy Policy | Terms of Service
+              © 2026 <span className="font-logo">Axiowntech</span>. All rights reserved. | <a href="/privacy-policy" className="hover:text-white transition-colors duration-300">Privacy Policy</a>
             </p>
           </div>
         </div>

@@ -1,8 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import ContactModal from "@/components/ContactModal";
-import { useLenis } from "../hooks/useLenis";
 export default function OurServices() {
   const sectionRefs = useRef([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -139,7 +139,6 @@ const services = [
     image: "/image9.webp",
   },
 ];
- useLenis();
 
   return (
     <>
@@ -218,8 +217,11 @@ const services = [
                   {/* Image */}
                   <div className="md:w-1/2 w-full">
                     <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl group">
-                      <img
+                      <Image
                         src={service.image}
+                        width={1200}
+                        height={900}
+                        sizes="(min-width: 768px) 50vw, 100vw"
                         alt={service.title}
                         className="w-full h-[360px] sm:h-[400px] md:h-[400px] lg:h-[450px] xl:h-[500px] object-cover transition-transform duration-700 group-hover:scale-105"
                       />

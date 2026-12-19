@@ -200,7 +200,7 @@ export default function MegaMenu({ menuOpen, setMenuOpen, menuData }) {
               <div className="flex items-center justify-between flex-wrap gap-4">
                 <div className="flex gap-6 sm:gap-8">
                 <div className="flex items-center gap-15">
-  <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+  <a href="https://www.instagram.com/axiowntech" target="_blank" rel="noopener noreferrer">
     <FaInstagram className="w-6 h-6 sm:w-7 sm:h-7 text-white/60 hover:text-white transition-all duration-300 hover:scale-110" />
   </a>
 
@@ -212,7 +212,7 @@ export default function MegaMenu({ menuOpen, setMenuOpen, menuData }) {
     <FaXTwitter className="w-6 h-6 sm:w-7 sm:h-7 text-white/60 hover:text-white transition-all duration-300 hover:scale-110" />
   </a>
 
-  <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
+  <a href="https://www.facebook.com/profile.php?id=61597514404290" target="_blank" rel="noopener noreferrer">
     <FaFacebookF className="w-6 h-6 sm:w-7 sm:h-7 text-white/60 hover:text-white transition-all duration-300 hover:scale-110" />
   </a>
 </div>
@@ -366,7 +366,7 @@ export default function MegaMenu({ menuOpen, setMenuOpen, menuData }) {
           <div className="mt-10 pt-6 border-t border-white/10">
             <div className="flex justify-center gap-8 sm:gap-10 mb-8">
          <div className="flex items-center gap-9">
-  <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+  <a href="https://www.instagram.com/axiowntech" target="_blank" rel="noopener noreferrer">
     <FaInstagram className="w-6 h-6 sm:w-7 sm:h-7 text-white/60 hover:text-white transition-all duration-300 hover:scale-110" />
   </a>
 
@@ -378,7 +378,7 @@ export default function MegaMenu({ menuOpen, setMenuOpen, menuData }) {
     <FaXTwitter className="w-6 h-6 sm:w-7 sm:h-7 text-white/60 hover:text-white transition-all duration-300 hover:scale-110" />
   </a>
 
-  <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
+  <a href="https://www.facebook.com/profile.php?id=61597514404290" target="_blank" rel="noopener noreferrer">
     <FaFacebookF className="w-6 h-6 sm:w-7 sm:h-7 text-white/60 hover:text-white transition-all duration-300 hover:scale-110" />
   </a>
 </div>

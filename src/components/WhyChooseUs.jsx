@@ -24,11 +24,11 @@ export default function WhyChooseUs() {
     tl.fromTo(
       imageRef.current,
       {
-        clipPath: "inset(0 0 0 100%)",
+        scale: 1.05,
         opacity: 0,
       },
       {
-        clipPath: "inset(0 0 0 0%)",
+        scale: 1,
         opacity: 1,
         duration: 1.3,
         ease: "power3.out",
@@ -65,7 +65,8 @@ export default function WhyChooseUs() {
       );
 
     return () => {
-      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+      tl.scrollTrigger?.kill();
+      tl.kill();
     };
   }, []);
 
@@ -183,6 +184,8 @@ export default function WhyChooseUs() {
           "
         >
           <img
+            loading="lazy"
+            decoding="async"
             src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2000"
             alt="Why Choose Us"
             className="

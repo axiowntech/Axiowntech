@@ -75,7 +75,8 @@ export default function Navbar() {
             {/* LOGO */}
             <a
               href="/"
-              className="text-white text-[24px] md:text-[28px] font-semibold tracking-wide leading-none"
+              aria-label="Axiowntech home"
+              className="text-[#F5F5F5] font-logo font-semibold text-phi-1 tracking-[-0.01em] leading-none"
             >
               Axiowntech
             </a>
