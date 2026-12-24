@@ -83,7 +83,10 @@ const handleSubmit = async (e) => {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(formData),
+      body: JSON.stringify({
+        ...formData,
+        company_website: e.target.elements.company_website.value,
+      }),
     });
 
     const data = await res.json();
@@ -104,7 +107,7 @@ const handleSubmit = async (e) => {
         });
       }, 2000);
     } else {
-      alert("Failed to send email.");
+      alert(data.message || "We could not send your request. Please try again.");
     }
   } catch (error) {
     console.error(error);
@@ -178,6 +181,16 @@ const handleSubmit = async (e) => {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
+              {/* Spam trap: hidden from people, left empty by real visitors */}
+              <input
+                type="text"
+                name="company_website"
+                defaultValue=""
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
               {/* Name + Email */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
