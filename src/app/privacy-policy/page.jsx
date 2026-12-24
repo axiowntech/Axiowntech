@@ -1,7 +1,10 @@
-export const metadata = {
-  title: "Privacy Policy | Axiowntech",
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta({
+  title: "Privacy Policy",
   description: "What Axiowntech collects through its contact form, why, and how to have it deleted.",
-};
+  path: "/privacy-policy",
+});
 
 const EMAIL = "info@axiowntech.com";
 

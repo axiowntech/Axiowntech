@@ -23,7 +23,7 @@ export default function OurCore() {
         "/aboutus.webp",
       description:
         "We are a forward-thinking digital agency dedicated to transforming ideas into exceptional digital experiences. With a passion for innovation and a commitment to excellence, we partner with businesses of all sizes.",
-      details: ["Founded 2022", "50+ Team Members", "100+ Projects", "Award-Winning"],
+      details: ["Founded 2026", "50+ Team Members", "100+ Projects", "Award-Winning"],
       bg: "bg-[#222222]",
       textColor: "text-[#F5F5F5]",
       accentColor: "text-blue-400",
@@ -99,7 +99,7 @@ export default function OurCore() {
             "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&h=200&fit=crop",
         },
         {
-          name: "Satya Patel",
+          name: "Divya Patel",
           role: "Creative Director",
           bio: "Award-winning UX/UI designer",
           image:
@@ -115,7 +115,7 @@ export default function OurCore() {
             "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=200&h=200&fit=crop",
         },
         {
-          name: "krishna Shah ",
+          name: "Ayushi Chaudhary",
           role: "Director of Strategy",
           bio: "Growth marketing specialist",
           image:
